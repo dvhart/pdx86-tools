@@ -1,7 +1,7 @@
-TAG_PREFIX="platform-drivers-x86"
-IB_PREFIX="ib-pdx86"
-SUBJ_PREFIX="platform/x86"
+TAG_PREFIX="auxdisplay"
+IB_PREFIX="ib-auxdisplay"
+SUBJ_PREFIX="auxdisplay"
 
-GIT_URL="git://git.infradead.org/linux-$TAG_PREFIX.git"
-MASTER="master"
-REMOTE="pdx86"
+GIT_URL="git@gitolite.kernel.org:pub/scm/linux/kernel/git/andy/linux-auxdisplay.git"
+MASTER="origin/master"
+REMOTE="korg-andy-auxdisplay"
