@@ -53,14 +53,9 @@ if [ $? -ne 0 ]; then
 fi
 
 TMP=
-which tempfile > /dev/null 2>&1
+which mktemp > /dev/null 2>&1
 if [ $? -eq 0 ]; then
-	TMP=$(tempfile -s .$PROG_NAME)
-else
-	which mktemp > /dev/null 2>&1
-	if [ $? -eq 0 ]; then
-		TMP=$(mktemp --suffix=.$PROG_NAME)
-	fi
+	TMP=$(mktemp --suffix=.$PROG_NAME)
 fi
 [ -n "$TMP" ] || exit_on_error $? "ERROR: Failed to create a suitable temp file"
 
