@@ -64,8 +64,9 @@ else
 fi
 [ -n "$TMP" ] || exit_on_error $? "ERROR: Failed to create a suitable temp file"
 
+USE_BASE="$(echo $COMMIT_RANGE | sed -e 's,\(.\+\)\.\.\(.\+\),\1,')"
 COMMIT="$(echo $COMMIT_RANGE | sed -e 's,\(.\+\)\.\.\(.\+\),\2,')"
-[ "$COMMIT_RANGE" = "$COMMIT" ] && COMMIT_RANGE="$MASTER..$COMMIT"
+[ "$COMMIT_RANGE" = "$COMMIT" ] && USE_BASE="$MASTER"
 
 PREFIX=''
 (
@@ -73,6 +74,7 @@ PREFIX=''
 	echo "";
 	echo "WRITEME: Highlights and summary";
 	echo "";
+	git cherry -v $USE_BASE $COMMIT | grep -e "^+" | cut -f3- -d" "
 ) > $TMP
 $EDITOR $TMP
 exit_on_error $? "ERROR: Editor exited with error code $?."
