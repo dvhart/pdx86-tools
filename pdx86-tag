@@ -45,7 +45,7 @@ TAG="${new_tag_prefix}-${VERSION}"
 git rev-parse $TAG > /dev/null 2>&1 && exit_on_error 1 "Tag already exists: $TAG"
 
 # Perform a sanity check before creating the tag
-$PROG_DIR/pdx86-cherry $2
+$PROG_DIR/pdx86-cherry $COMMIT_RANGE
 if [ $? -ne 0 ]; then
 	echo "Duplicate commits detected, tag anyway? [y/N] "
 	read RESPONSE
