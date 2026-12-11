@@ -6,10 +6,10 @@ PROG_DIR="${0%/*}"
 . $PROG_DIR/pdx86-config
 
 MAINTAINERS_FILE="$PROG_DIR/MAINTAINERS"
-MAINTAINERS_DEFAULT="Hans de Goede <hansg@kernel.org>, Ilpo Järvinen <ilpo.jarvinen@linux.intel.com>"
+MAINTAINERS_DEFAULT="Andy Shevchenko <andy@kernel.org>"
 
-ML="LKML <linux-kernel@vger.kernel.org>"
-MM="Linus Torvalds <torvalds@linux-foundation.org>"
+ML="Linux GPIO <linux-gpio@vger.kernel.org>"
+MM="Linus Walleij <linusw@kernel.org>, Bartosz Golaszewski <brgl@kernel.org>"
 
 usage() {
 	echo "usage: $PROG_NAME <TAG|IB>"
@@ -88,11 +88,11 @@ fi
 cat > $MSG << EOM
 From: $USERNAME <$USEREMAIL>
 Date: $(date -R)
-To: $MM
-Cc: $ML, $MAINTAINERS
+To: $ML
+Cc: $MM, $MAINTAINERS
 Subject: [GIT PULL] $SUBJECT
 
-Hi $(echo $MM | cut -f1 -d' '),
+Hi $(echo $ML | cut -f1 -d'<') maintainers,
 
 $BODY
 
